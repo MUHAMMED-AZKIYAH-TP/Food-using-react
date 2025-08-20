@@ -1,14 +1,16 @@
 import React from 'react'
 import Header from '../components/Header'
-import { Outlet } from 'react-router-dom'
+import { Outlet, useLocation } from 'react-router-dom'
 import Footer from '../components/Footer'
 
 const UserLayout = () => {
+  const Location = useLocation();
+  const hideLayout = Location.pathname === '/login' || Location.pathname === '/register';
   return (
     <div>
-      <Header/>
+      {!hideLayout && < Header/>}
       <Outlet/>
-      <Footer/>
+      {!hideLayout && <Footer/>}
     </div>
   )
 }
