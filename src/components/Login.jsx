@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
-import image1 from '/images/bg.jpg'; // Make sure path is correct
+import image1 from '/images/bg.jpg'; // Ensure this path is correct
 
 const Login = () => {
   const {
@@ -11,6 +11,7 @@ const Login = () => {
     watch,
     formState: { errors },
   } = useForm();
+
   const password = watch('password', '');
   const [showPassword, setShowPassword] = useState(false);
 
@@ -33,10 +34,10 @@ const Login = () => {
       className="min-h-screen bg-cover bg-center flex items-center justify-end px-12 relative"
       style={{ backgroundImage: `url(${image1})` }}
     >
-      {/* Optional: Overlay for contrast */}
-      <div className="absolute inset-0 bg-black/10 z-0" />
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-black/20 z-0" />
 
-      {/* Form container */}
+      {/* Form Container */}
       <div className="bg-white bg-opacity-95 shadow-xl rounded-3xl p-10 mr-[250px] w-full max-w-md z-10 relative">
         <div className="text-center mb-6">
           <h1 className="text-3xl font-bold text-gray-800">Sign Up</h1>
@@ -44,22 +45,6 @@ const Login = () => {
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 text-left">
-          <input
-            type="text"
-            placeholder="First Name"
-            className="w-full outline-none border border-gray-300 rounded-xl py-3 px-5"
-            {...register('first_name', { required: 'First name is required' })}
-          />
-          {errors.first_name && <p className="text-sm text-red-500">{errors.first_name.message}</p>}
-
-          <input
-            type="text"
-            placeholder="Last Name"
-            className="w-full outline-none border border-gray-300 rounded-xl py-3 px-5"
-            {...register('last_name', { required: 'Last name is required' })}
-          />
-          {errors.last_name && <p className="text-sm text-red-500">{errors.last_name.message}</p>}
-
           <input
             type="email"
             placeholder="Email"
