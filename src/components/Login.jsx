@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
 import image1 from '/images/bg.jpg'; // Ensure this path is correct
+import { axiosinstance } from '../config/axios';
+import toast from 'react-hot-toast';
+import { useSign } from '../context/AuthContext';
 
 const Login = () => {
+  const navigate = useNavigate()
   const {
     register,
     handleSubmit,
@@ -14,9 +18,26 @@ const Login = () => {
 
   const password = watch('password', '');
   const [showPassword, setShowPassword] = useState(false);
+  const {isAuth} = useSign()
 
-  const onSubmit = (data) => {
-    console.log(data);
+  const onSubmit =async (data) => {
+    try {
+      if (response?.data.status_code===6000){
+        const response = await axiosinstance.post('login/',data)
+        const token = response.data.data.access
+        isAuth(token)
+        toast.success(response.data.message)
+        navigate('/')
+      }
+      else if (response?.data.status_code===6001){
+        toast.error(response.data.message)
+      }
+      else {
+        toast.error("Login failed")
+      }
+    } catch (error) {
+      console.log(error)
+    }
     // Handle registration logic here
   };
 
