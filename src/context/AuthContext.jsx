@@ -23,5 +23,5 @@ export const AuthContext = ({children}) => {
     </SighnContext.Provider>
   )
 }
-export const useSign = useContext(SighnContext) 
+export const useSign = () => useContext(SighnContext) 
 
