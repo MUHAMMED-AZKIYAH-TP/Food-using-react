@@ -5,32 +5,39 @@ import Register from "../components/Register";
 import Login from "../components/Login";
 import AuthUser from "./protected_rout/AuthUser";
 import { Children } from "react";
+import Restaurant from "../components/pages/restaurant";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <UserLayout/>,
-    children:[
-        {
-          path:"/",
-          element:<Home/>
-        },
-        {
-          path:"register/",
-          element: <Register/>
-        },
-        {
-          path:"login/",
-          element:<Login/>
-        },
-        {
-          
-          path:'/',
-          element:<AuthUser/>,
-        
-          children:[]
-       }
-        
+    element: <UserLayout />,
+    children: [
+      {
+        path: "/",
+        element: <Home />
+      },
+      {
+
+        path: 'user',
+        element: <AuthUser />,
+
+        children: [
+          {
+            path: 'restaurant/:id/',
+            element: <Restaurant />
+          }
+        ]
+      },
+
+
     ]
+  },
+  {
+    path: "register/",
+    element: <Register />
+  },
+  {
+    path: "login/",
+    element: <Login />
   },
 ]);

@@ -16,14 +16,14 @@ const Login = () => {
     formState: { errors },
   } = useForm();
 
-  const password = watch('password', '');
+  
   const [showPassword, setShowPassword] = useState(false);
   const {isAuth} = useSign()
 
   const onSubmit =async (data) => {
     try {
+      const response = await axiosinstance.post('login/',data)
       if (response?.data.status_code===6000){
-        const response = await axiosinstance.post('login/',data)
         const token = response.data.data.access
         isAuth(token)
         toast.success(response.data.message)
@@ -41,15 +41,7 @@ const Login = () => {
     // Handle registration logic here
   };
 
-  const passwordStrength = (() => {
-    if (!password) return '';
-    if (password.length >= 8 && /[A-Z]/.test(password) && /[@$!%*?&#]/.test(password)) {
-      return 'Strong';
-    }
-    if (password.length >= 6) return 'Medium';
-    return 'Weak';
-  })();
-
+ 
   return (
     <div
       className="min-h-screen bg-cover bg-center flex items-center justify-end px-12 relative"
@@ -87,14 +79,6 @@ const Login = () => {
               className="w-full outline-none border border-gray-300 rounded-xl py-3 px-5"
               {...register('password', {
                 required: 'Password is required',
-                pattern: {
-                  value: /^[A-Z][A-Za-z\d@$!%*?&]{7,}$/,
-                  message: 'Start with uppercase, 8+ characters',
-                },
-                validate: {
-                  hasSpecial: (value) => /[@$!%*?&#]/.test(value) || 'Include a special character',
-                  hasAlphabet: (value) => /[A-Za-z]/.test(value) || 'Include alphabet characters',
-                },
               })}
             />
             <button
@@ -107,19 +91,7 @@ const Login = () => {
           </div>
           {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
 
-          {password && (
-            <p
-              className={`text-sm font-medium ${
-                passwordStrength === 'Strong'
-                  ? 'text-green-500'
-                  : passwordStrength === 'Medium'
-                  ? 'text-yellow-500'
-                  : 'text-red-500'
-              }`}
-            >
-              Password Strength: {passwordStrength}
-            </p>
-          )}
+          
 
           <button
             type="submit"

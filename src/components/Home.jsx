@@ -88,7 +88,7 @@ const Home = () => {
                         {storeCategory.map((item, index) => (
                             <Link
                                 key={index}
-                                to={`singleStoreCategory/${item.id}`} // or use `to={`/restaurants/${item.id}`}` if you have routes
+                                to={`/user/restaurant/${item.id}`} // or use `to={`/restaurants/${item.id}`}` if you have routes
                                 className="min-w-[25%] max-w-[25%] sm:min-w-[20%] sm:max-w-[20%] md:min-w-[15%] md:max-w-[15%]"
                             >
                                 <img src={item.image} alt="category" />

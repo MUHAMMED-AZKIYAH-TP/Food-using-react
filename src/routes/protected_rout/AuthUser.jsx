@@ -1,15 +1,11 @@
-import { Outlet, useNavigate } from 'react-router-dom'
-import { useSign } from '../../context/AuthContext'
+import { Navigate, Outlet } from 'react-router-dom'
 
 const AuthUser = () => {
-    const {isAuthenticated} = useSign()
-    const navigate = useNavigate()
-    if (!isAuthenticated){
-        navigate('login/')
+    const token = localStorage.getItem('beartoken')
+    if (!token) {
+        return <Navigate to={'login/'} replace />
     }
-  return (
-    isAuthenticated ? <Outlet/> : null
-  )
+    return <Outlet />
 }
 
 export default AuthUser
