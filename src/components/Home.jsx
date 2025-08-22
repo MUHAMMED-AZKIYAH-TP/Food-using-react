@@ -105,7 +105,7 @@ const Home = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-7">
                         {stores.map((store, index) => (
                             <div className="col-span-1 p-4 rounded-lg border mb-10" key={index}>
-                                <Link to={`#`} className="justify-start flex">
+                                <Link to={`/user/single_restaurant/${store.id}`} className="justify-start flex">
                                     <img className="w-[34%] rounded-xl mr-4" src={store.image} alt="image" />
                                     <div className="w-[65%]">
                                         <h3 className="text-[16px] font-semibold mb-1">{store.name}</h3>
